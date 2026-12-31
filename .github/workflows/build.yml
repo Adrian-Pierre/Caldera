@@ -1,0 +1,36 @@
+name: Caldera
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: caldera-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Blog on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec biome ci src astro.config.mjs
+        if: matrix.node == 22
+      - run: pnpm check
+      - run: pnpm type-check
+      - run: pnpm test
+      - run: pnpm build

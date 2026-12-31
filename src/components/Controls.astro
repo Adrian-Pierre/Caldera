@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config";
+import { t } from "@/i18n";
+---
+
+<div class="tools" transition:persist="controls">
+	{
+		siteConfig.i18n.enableToggle && (
+			<button
+				class="tool lang-toggle"
+				id="lang"
+				title={t("lang.toggle")}
+				aria-label={t("lang.toggle")}
+				data-i18n-title="lang.toggle"
+				data-i18n-aria="lang.toggle"
+			>
+				<span class="lang-en" aria-hidden="true">EN</span>
+				<span class="lang-zh" aria-hidden="true">中</span>
+			</button>
+		)
+	}
+	<button
+		class="tool"
+		id="theme"
+		aria-label={t("theme.toggle")}
+		title={t("theme.toggle")}
+		data-i18n-aria="theme.toggle"
+		data-i18n-title="theme.toggle"
+		><Icon name="lucide:moon" /><Icon name="lucide:sun" /></button
+	>
+</div>

@@ -1,0 +1,22 @@
+name: Bug Report
+description: Report a rendering, interaction, or build issue in Caldera
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or route
+      placeholder: /archive/ or https://example.com/
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce, expected behavior, and screenshots if helpful.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: e.g. Node 22, Chrome 130 on macOS

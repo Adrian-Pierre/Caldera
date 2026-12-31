@@ -1,0 +1,32 @@
+---
+import { getEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Section from "@/components/Section.astro";
+import { t } from "@/i18n";
+
+const page = await getEntry("friends", "index");
+if (!page) throw new Error("缺少 src/content/friends/index.md");
+const { Content } = await page.render();
+---
+
+<Section id="friends">
+	<div class="friends">
+		{
+			page.data.friends.map((item) => (
+				<a href={item.siteurl} class="row" target="_blank" rel="noopener noreferrer">
+					<div class="avatar">
+						{item.title.at(0)?.toUpperCase()}
+						{item.imgurl && <img src={item.imgurl} alt="" onerror="this.remove()" />}
+					</div>
+					<strong>{item.title}</strong>
+					<span>{new URL(item.siteurl).hostname}</span>
+					<Icon name="lucide:arrow-up-right" />
+				</a>
+			))
+		}
+	</div>
+	<details class="exchange">
+		<summary data-i18n="friends.exchange">{t("friends.exchange")}</summary>
+		<Content />
+	</details>
+</Section>

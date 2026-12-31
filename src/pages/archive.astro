@@ -1,0 +1,90 @@
+---
+import { Icon } from "astro-icon/components";
+import Section from "@/components/Section.astro";
+import { siteConfig } from "@/config";
+import { t } from "@/i18n";
+import { postCategories, postDate, postsByDate } from "@/utils/posts";
+import { categoryUrl, postKey, postUrl } from "@/utils/url-utils";
+
+const posts = await postsByDate();
+const categories = postCategories(posts);
+const defaultCategory = siteConfig.posts.defaultCategory;
+---
+
+<Section id="archive">
+	<span slot="actions" id="count">{posts.length}</span>
+	<nav class="filters" aria-label={t("archive.categories")} data-i18n-aria="archive.categories">
+		<a href="/archive/" data-cat="" aria-current="true" data-i18n="archive.all">
+			{t("archive.all")}
+		</a>
+		{
+			categories.map((name) => {
+				const isDefault = name === defaultCategory;
+				return (
+					<a
+						href={categoryUrl(name)}
+						data-cat={name}
+						data-i18n={isDefault ? "posts.uncategorized" : undefined}
+					>
+						{isDefault ? t("posts.uncategorized") : name}
+					</a>
+				);
+			})
+		}
+	</nav>
+	<section class="post-list">
+		{
+			posts.map(({ slug, data }) => {
+				const isDefault = data.category === defaultCategory;
+				return (
+					<a class="row" href={postUrl(slug)} data-astro-prefetch data-category={data.category}>
+						<time datetime={postDate(data.published)}>{postDate(data.published, ".")}</time>
+						<strong data-post-key={postKey(slug)}>{data.title}</strong>
+						<span data-i18n={isDefault ? "posts.uncategorized" : undefined}>
+							{isDefault ? t("posts.uncategorized") : data.category}
+						</span>
+						<Icon name="lucide:arrow-up-right" />
+					</a>
+				);
+			})
+		}
+	</section>
+</Section>
+<script>
+	function filter(doc: Document, to: URL) {
+		const counter = doc.querySelector("#count");
+		if (!counter) return;
+		const category = to.searchParams.get("category")?.toLowerCase() || "";
+		doc.querySelectorAll<HTMLElement>("[data-cat]").forEach((a) => {
+			a.setAttribute("aria-current", String(a.dataset.cat?.toLowerCase() === category));
+		});
+		let count = 0;
+		for (const row of doc.querySelectorAll<HTMLElement>(".post-list .row")) {
+			row.hidden = category !== "" && row.dataset.category?.toLowerCase() !== category;
+			if (!row.hidden) count++;
+		}
+		counter.textContent = String(count);
+	}
+	function bindFilters() {
+		const nav = document.querySelector<HTMLElement>(".filters");
+		if (!nav || nav.dataset.bound) return;
+		nav.dataset.bound = "true";
+		nav.addEventListener("click", (e) => {
+			if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+			const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-cat]");
+			if (!link) return;
+			e.preventDefault();
+			const target = new URL(link.href, location.origin);
+			if (target.href !== location.href) history.replaceState(history.state, "", target);
+			filter(document, target);
+		});
+	}
+
+	filter(document, new URL(location.href));
+	bindFilters();
+	document.addEventListener("astro:before-swap", (e) => filter(e.newDocument, e.to));
+	document.addEventListener("astro:page-load", () => {
+		filter(document, new URL(location.href));
+		bindFilters();
+	});
+</script>

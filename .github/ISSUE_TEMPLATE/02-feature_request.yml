@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an improvement to Caldera's typography, 3D sculpture, or developer experience
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you like to improve?
+      description: Describe the use case and where in the template it applies.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Expected behavior
+      description: Optional mockups, examples, or references.

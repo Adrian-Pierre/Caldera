@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*"],
+  "compilerOptions": {
+    "allowJs": false,
+    "declaration": true,
+    "plugins": [{ "name": "@astrojs/ts-plugin" }],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

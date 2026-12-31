@@ -1,0 +1,29 @@
+---
+import { getEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Section from "@/components/Section.astro";
+
+const about = await getEntry("about", "index");
+if (!about) throw new Error("缺少 src/content/about/index.md");
+const { avatar, name, links } = about.data;
+const { Content } = await about.render();
+---
+
+<Section id="about">
+	<section class="profile">
+		<img width={avatar.width} height={avatar.height} src={avatar.src} alt={name} />
+		<div>
+			<h2>{name}</h2>
+			<Content />
+			{
+				links.map((link) => (
+					<a href={link.url} class="row" target="_blank" rel="noopener noreferrer">
+						<Icon name={link.icon} />
+						{link.name}
+						<Icon name="lucide:arrow-up-right" />
+					</a>
+				))
+			}
+		</div>
+	</section>
+</Section>

@@ -1,0 +1,31 @@
+---
+import { type Section, siteConfig } from "@/config";
+import { t } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+
+interface Props {
+	id: Section;
+}
+const { id } = Astro.props;
+const item = siteConfig.nav.find((s) => s.id === id);
+if (!item) throw new Error(`找不到栏目 ${id}`);
+---
+
+<Layout section={id} title={t(`nav.${id}`)} titleKey={`nav.${id}`}>
+	<div class="page">
+		<header class="section-heading">
+			<h1 data-section-label={`label-${id}`} data-i18n={`nav.${id}`}>
+				{t(`nav.${id}`)}
+			</h1>
+			<span
+				lang={siteConfig.lang === "en" ? "zh-CN" : "en"}
+				data-i18n={`navSub.${id}`}
+				data-i18n-sub
+			>
+				{t(`navSub.${id}`)}
+			</span>
+			<div class="section-actions"><slot name="actions" /></div>
+		</header>
+		<slot />
+	</div>
+</Layout>

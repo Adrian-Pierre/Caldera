@@ -1,0 +1,11 @@
+name: Question or Feedback
+description: Ask a usage question or share general feedback about Caldera
+title: "[Question] "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe your question, configuration, or feedback.
+    validations:
+      required: true

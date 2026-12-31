@@ -1,0 +1,48 @@
+---
+import { getEntry } from "astro:content";
+import Section from "@/components/Section.astro";
+import { photoLabel } from "@/i18n";
+
+const album = await getEntry("pictures", "index");
+if (!album) throw new Error("缺少 src/content/pictures/index.yaml");
+const { pictures } = album.data;
+
+function photoSlant(index: number): string {
+	// Non-linear deterministic hash so neither 2-column nor 3-column layouts align vertically.
+	let hash = Math.imul(index + 1, 0x9e3779b1);
+	hash = Math.imul(hash ^ (hash >>> 15), 0x85ebca6b);
+	hash ^= hash >>> 13;
+	const magnitude = 1.5 + ((hash >>> 0) / 0x100000000) * 7;
+	const sign = hash & 1 ? 1 : -1;
+	return `${(sign * magnitude).toFixed(1)}deg`;
+}
+---
+
+<Section id="pictures">
+	<div class="gallery">
+		{
+			pictures.map((image, i) => {
+				const label = photoLabel(i + 1);
+				return (
+					<button
+						class="print"
+						style={{ "--slant": photoSlant(i) }}
+						aria-label={label}
+						data-i18n-photo={i + 1}
+					>
+						<img
+							loading={i < 6 ? "eager" : "lazy"}
+							src={image}
+							draggable="false"
+							alt={label}
+						/>
+					</button>
+				);
+			})
+		}
+	</div>
+</Section>
+<script>
+	import { mountBoard } from "@/scripts/photos";
+	document.addEventListener("astro:page-load", mountBoard);
+</script>

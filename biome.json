@@ -1,0 +1,20 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.3/schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": ["src/**/*", "astro.config.mjs", "!src/content/posts/**", "!src/plugins/image-dimensions.json", "!src/**/*.css"]
+	},
+	"formatter": { "enabled": true, "indentStyle": "tab", "lineWidth": 100 },
+	"linter": { "rules": { "recommended": true } },
+	"overrides": [
+		{
+			"includes": ["**/*.astro"],
+			"linter": {
+				"rules": {
+					"correctness": { "noUnusedImports": "off", "noUnusedVariables": "off" },
+					"style": { "useImportType": "off", "useConst": "off" }
+				}
+			}
+		}
+	]
+}

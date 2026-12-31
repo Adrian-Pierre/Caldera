@@ -1,0 +1,5 @@
+# Displayed in listed order. Filenames resolve to public/photos/, or use full image URLs.
+pictures:
+  - sample-1.webp
+  - sample-2.webp
+  - sample-3.webp
