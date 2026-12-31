@@ -1,12 +1,26 @@
-# Caldera
+<div align="center">
 
-**English** | [简体中文](README.zh-CN.md)
+# Caldera
 
 A static blog built with [Astro](https://astro.build).
 
+[![Astro](https://img.shields.io/badge/Astro-5-1d1e21?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL2-1d1e21?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-1d1e21?style=flat-square)](LICENSE)
+
+**English** · [简体中文](README.zh-CN.md)
+
+<br />
+
+[![Caldera demo](docs/demo.jpg)](https://anpierr.com/)
+
+Live demo: [anpierr.com](https://anpierr.com/)
+
+</div>
+
 ## What's Included
 
-- **A–Z 3D letters**: Three.js basalt models for every letter `A`–`Z`, loaded on demand. Changing `title` in `src/config.ts` switches the homepage sculpture, inner-page logo, and default OG image automatically.
+- **A–Z 3D letters**: Procedural basalt geometry & GLSL lava shader for `A`–`Z`, split per letter and rendered on demand.
 - **Pages**: Articles (with category filter), draggable photo gallery, friends, about, 404, RSS (`/rss.xml`), and sitemap.
 - **Writing**: Markdown with KaTeX math, Expressive Code blocks, Callouts / GitHub Alerts, `::github{repo="owner/repo"}` cards, sticky TOC, and PhotoSwipe lightbox.
 - **UI**: Light/dark mode, Chinese/English UI toggle, and View Transitions.

@@ -1,12 +1,26 @@
-# Caldera
+<div align="center">
 
-[English](README.md) | **简体中文**
+# Caldera
 
 基于 [Astro](https://astro.build) 的静态博客。
 
+[![Astro](https://img.shields.io/badge/Astro-5-1d1e21?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL2-1d1e21?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-1d1e21?style=flat-square)](LICENSE)
+
+[English](README.md) · **简体中文**
+
+<br />
+
+[![Caldera 在线示例](docs/demo.jpg)](https://anpierr.com/)
+
+在线示例：[anpierr.com](https://anpierr.com/)
+
+</div>
+
 ## 包含内容
 
-- **A–Z 3D 字母**：26 个字母均由 Three.js 程序化生成并按需加载。修改 `src/config.ts` 里的 `title` 后，首页雕塑、内页左上角图标和默认 OG 图会自动同步切换。
+- **A–Z 3D 字母**：26 个字母的程序化玄武岩几何与 GLSL 熔岩着色器，按字母拆包、按需渲染。
 - **页面**：文章归档（支持分类筛选）、可拖拽相册、友链、关于、404，自带 RSS（`/rss.xml`）和 Sitemap。
 - **写作**：支持 KaTeX 公式、Expressive Code 代码块、Callout / GitHub 提示块、`::github{repo="owner/repo"}` 卡片、跟随高亮目录和 PhotoSwipe 灯箱。
 - **交互**：明暗切换、中英界面切换、View Transitions 页面过渡。
@@ -37,7 +51,7 @@ export const siteConfig = {
   site: "https://example.com",
   title: "Caldera", // 自动选用字母 C
   description: "Caldera Blog",
-  lang: "zh-CN", // "zh-CN" | "en"
+  lang: "en", // "en" | "zh-CN"
   brand: {
     logo: "", // 留空默认使用 /basalt/{a-z}.webp
     sculptureLetter: "auto", // "auto" 或指定 "A"–"Z"
